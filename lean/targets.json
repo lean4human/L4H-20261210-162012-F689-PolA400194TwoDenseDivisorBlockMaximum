@@ -24,6 +24,30 @@
           "value": "该恒等式将极大 2-稠密因子块的最大长度与单块奇因子数的最大值及整数的二进赋值联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The divisor one gives a singleton block at n equal to one. Consecutive divisors at ratio two stay together. When n is odd the multiplier is one and all divisors are odd.",
+        "correspondence": {
+          "conclusion": "The maximum block size equals the product of the maximum odd count over the same family and the exponent of two in n plus one.",
+          "correspondence": "The adjacency condition in the source Split becomes List.splitBy with b at most twice a. Nat.factorization at two, List.length, Odd and finite supremum represent the displayed arithmetic and statistics.",
+          "definitions": "EXAMPLE and MATHEMATICA use maximal contiguous blocks of the increasing positive divisors, cutting when the next divisor exceeds twice its predecessor. A400195 is the maximum number of odd divisors in one such block.",
+          "hypotheses": "The OEIS index starts at one and the proof quantifies over every n at least one. The target uses n in Nat and assumes zero less than n.",
+          "reviewer": "site-review-QC9qEu1kwuNbv-7JSYKnG6zMQIIdUI6rdA0rkdKoQGc",
+          "scope": "The frozen proposition is the positive-direction maximum equality from A400194. The stronger row equality in FORMULA is a separately identified result.",
+          "source_statement": "OEIS A400194 COMMENTS states Pol’s conjecture. FORMULA states a(n) = A001511(n) * A400195(n) for every n at least one and contains Rungta’s signed proof."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib. The source links A001511 for the ruler function, A384222 for block lengths and A400195 for maximum odd counts. The fixed Trureturing theorem is the proof reference.",
+        "domains": "The index, divisor entries, block lengths, odd counts and factorization exponents are natural numbers. Every block entry is a positive divisor of the positive index.",
+        "evidence": {
+          "audit_sha256": "48dccdc5dcfea637f590c33d41378962a0e374adc857ee4ca2d1583a280ec4c4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4a5e206f50bcebed728074871fbe0ec59598d30313ec3f776f629884c38cd979"
+        },
+        "nonvacuity": "Every positive n has the divisor one. Thus a block exists, one of the blocks has an odd entry, and both finite maxima are attained.",
+        "preparer": "site-publication-a3b52a342106889781f9eb0ce9413bdccc37c928",
+        "reviewer": "site-review-QC9qEu1kwuNbv-7JSYKnG6zMQIIdUI6rdA0rkdKoQGc",
+        "source_sha256": "d66fb735e72819328496f78baa2a22ff486a5929599f269f9c8055ac793d8a21",
+        "target_digest": "f6660c4fe3e22be1fcdae9fd09380afa185f329a8afe41772507878bc6f9adf0"
+      },
       "source": {
         "authors": [
           "Omar E. Pol",
@@ -35,7 +59,7 @@
         "revision": "a3b52a342106889781f9eb0ce9413bdccc37c928",
         "sha256": "d66fb735e72819328496f78baa2a22ff486a5929599f269f9c8055ac793d8a21"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f6660c4fe3e22be1fcdae9fd09380afa185f329a8afe41772507878bc6f9adf0"
     }
   }

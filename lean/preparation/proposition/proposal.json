@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every positive integer $n$",
+      "id": "positive-domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, list all its positive divisors in strictly increasing order $d_1<\\cdots<d_r$. Cut between $d_i$ and $d_{i+1}$ exactly when $d_{i+1}>2d_i$. Denote the resulting family of maximal contiguous blocks by $\\mathcal{B}(n)$. A pair with $d_{i+1}=2d_i$ stays in the same block, and singleton blocks are included.",
+      "id": "block-partition",
+      "lean_fragment": "def a400194Blocks (n : ℕ) : List (List ℕ) :=\n  (n.divisorsAntidiagonalList.map Prod.fst).splitBy\n    (fun a b => decide (b ≤ 2 * a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the maximum length of a block in $\\mathcal{B}(n)$ is the product of $\\nu_2(n)+1$",
+      "id": "ruler-factor",
+      "lean_fragment": "(n.factorization 2 + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$, the maximum length of a block in $\\mathcal{B}(n)$ is the product of $\\nu_2(n)+1$ and the maximum number of odd divisors in a block in that same family:\n$$\\max_{B\\in\\mathcal{B}(n)} |B| = (\\nu_2(n)+1)\\max_{B\\in\\mathcal{B}(n)} |\\{d\\in B: d\\text{ is odd}\\}|.$$",
+      "id": "maximum-identity",
+      "lean_fragment": "    ((a400194Blocks n).map List.length).toFinset.sup id =\n      (n.factorization 2 + 1) *\n        ((a400194Blocks n).map\n          (fun B => (B.filter (fun d => decide (Odd d))).length)).toFinset.sup id",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a3b52a342106889781f9eb0ce9413bdccc37c928",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition specifies the complete increasing divisor list, the strict gap rule and the two finite maxima for each positive natural number.",
+      "credit": "Omar E. Pol proposed the equality in OEIS A400194. Hriday Rungta supplied the written proof on October 12, 2026. Trureturing formalized the universal maximum identity in the fixed declaration result.",
+      "motivation": "The equality relates the longest maximal 2-dense block of divisors to the largest odd-divisor count in that partition and the exponent of two in the integer.",
+      "statement": "Prove that for every positive integer $n$, the maximum length of a block in $\\mathcal{B}(n)$ is the product of $\\nu_2(n)+1$ and the maximum number of odd divisors in a block in that same family:\n$$\\max_{B\\in\\mathcal{B}(n)} |B| = (\\nu_2(n)+1)\\max_{B\\in\\mathcal{B}(n)} |\\{d\\in B: d\\text{ is odd}\\}|.$$",
+      "title": "Maximum length of a 2-dense divisor block (OEIS A400194)"
+    },
+    "zh": {
+      "contribution": "Lean 命题固定每个正自然数的完整递增因子列、严格断块规则和同一因子块族上的两个有限最大值。",
+      "credit": "Omar E. Pol 在 OEIS A400194 提出该等式。Hriday Rungta 于 2026 年 10 月 12 日给出书面证明。Trureturing 的固定声明 result 形式化了全称的最大值等式。",
+      "motivation": "该等式把极大 2-稠密因子块的最大长度与同一划分中的单块奇因子数最大值及整数的二进赋值联系起来。",
+      "statement": "证明对每个正整数 $n$，$\\mathcal{B}(n)$ 中因子块的最大长度等于 $\\nu_2(n)+1$ 与同一因子块集合中单块所含奇因子数的最大值的乘积。\n$$\\max_{B\\in\\mathcal{B}(n)} |B| = (\\nu_2(n)+1)\\max_{B\\in\\mathcal{B}(n)} |\\{d\\in B: d\\text{ 为奇数}\\}|.$$",
+      "title": "2-稠密因子块的最大长度（OEIS A400194）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-162012-F689-PolA400194TwoDenseDivisorBlockMaximum",
+  "review_scope": {
+    "boundary_cases": "The divisor one gives a singleton block at n equal to one. Consecutive divisors at ratio two stay together. When n is odd the multiplier is one and all divisors are odd.",
+    "correspondence": {
+      "conclusion": "The maximum block size equals the product of the maximum odd count over the same family and the exponent of two in n plus one.",
+      "correspondence": "The adjacency condition in the source Split becomes List.splitBy with b at most twice a. Nat.factorization at two, List.length, Odd and finite supremum represent the displayed arithmetic and statistics.",
+      "definitions": "EXAMPLE and MATHEMATICA use maximal contiguous blocks of the increasing positive divisors, cutting when the next divisor exceeds twice its predecessor. A400195 is the maximum number of odd divisors in one such block.",
+      "hypotheses": "The OEIS index starts at one and the proof quantifies over every n at least one. The target uses n in Nat and assumes zero less than n.",
+      "reviewer": "site-review-QC9qEu1kwuNbv-7JSYKnG6zMQIIdUI6rdA0rkdKoQGc",
+      "scope": "The frozen proposition is the positive-direction maximum equality from A400194. The stronger row equality in FORMULA is a separately identified result.",
+      "source_statement": "OEIS A400194 COMMENTS states Pol’s conjecture. FORMULA states a(n) = A001511(n) * A400195(n) for every n at least one and contains Rungta’s signed proof."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib. The source links A001511 for the ruler function, A384222 for block lengths and A400195 for maximum odd counts. The fixed Trureturing theorem is the proof reference.",
+    "domains": "The index, divisor entries, block lengths, odd counts and factorization exponents are natural numbers. Every block entry is a positive divisor of the positive index.",
+    "nonvacuity": "Every positive n has the divisor one. Thus a block exists, one of the blocks has an odd entry, and both finite maxima are attained.",
+    "preparer": "site-publication-a3b52a342106889781f9eb0ce9413bdccc37c928",
+    "reviewer": "site-review-QC9qEu1kwuNbv-7JSYKnG6zMQIIdUI6rdA0rkdKoQGc",
+    "source_sha256": "d66fb735e72819328496f78baa2a22ff486a5929599f269f9c8055ac793d8a21",
+    "target_digest": "f6660c4fe3e22be1fcdae9fd09380afa185f329a8afe41772507878bc6f9adf0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Omar E. Pol",
+      "Hriday Rungta"
+    ],
+    "locator": "A400194, COMMENTS (conjecture), FORMULA (identity and proof dated October 12, 2026), EXAMPLE (n = 70), and MATHEMATICA (block partition).",
+    "path": "README.md",
+    "prior_credit": "Omar E. Pol posed the equality in A400194. Hriday Rungta supplied a complete written proof in the FORMULA entry on October 12, 2026, by showing that each block has length $(\\nu_2(n)+1)$ times its odd count. The fixed Trureturing theorem proves the maximum identity in Lean for every positive natural number.",
+    "revision": "a3b52a342106889781f9eb0ce9413bdccc37c928",
+    "sha256": "d66fb735e72819328496f78baa2a22ff486a5929599f269f9c8055ac793d8a21"
+  },
+  "source_digest": "d66fb735e72819328496f78baa2a22ff486a5929599f269f9c8055ac793d8a21",
+  "sources": {
+    "README.md": {
+      "sha256": "d66fb735e72819328496f78baa2a22ff486a5929599f269f9c8055ac793d8a21"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The maximal contiguous blocks in the increasing list of positive divisors. -/\ndef a400194Blocks (n : ℕ) : List (List ℕ) :=\n  (n.divisorsAntidiagonalList.map Prod.fst).splitBy\n    (fun a b => decide (b ≤ 2 * a))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ((a400194Blocks n).map List.length).toFinset.sup id =\n      (n.factorization 2 + 1) *\n        ((a400194Blocks n).map\n          (fun B => (B.filter (fun d => decide (Odd d))).length)).toFinset.sup id\n",
+    "state": "preparing",
+    "target_digest": "f6660c4fe3e22be1fcdae9fd09380afa185f329a8afe41772507878bc6f9adf0"
+  },
+  "target_id": "proposition"
+}

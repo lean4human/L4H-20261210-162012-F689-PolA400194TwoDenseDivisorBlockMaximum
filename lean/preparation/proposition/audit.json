@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n equal to one the divisor list is [1] and both maxima and the multiplier are one. At zero the premise is false.",
+      "clause": "positive-domain",
+      "conclusion": "For each such n the assertion is the equality of the two natural-valued block statistics with the stated ruler multiplier.",
+      "definitions": "Positive integers in the manuscript are represented by natural numbers satisfying zero less than n.",
+      "dependencies": "The Nat binder and its order encode the index condition. The divisor list and the arithmetic statistics come from the remaining target definitions.",
+      "hypotheses": "A400194 begins at index one and Rungta states the formula for every n at least one. Positivity is the sole premise on n.",
+      "nonvacuity": "The value one satisfies the domain restriction. Each positive n has the divisor one, which supplies a block and an odd member.",
+      "quantifiers": "The universal binder ranges over every natural number, with the implication restricting the substantive equation to the positive numbers.",
+      "scope_and_credit": "Pol gives the conjecture in A400194 COMMENTS. The signed FORMULA proof of October 12, 2026 explicitly gives the universal positive range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A ratio of exactly two keeps the adjacent entries together, and a singleton survives the split. For n equal to 70 the blocks are [1,2], [5,7,10,14] and [35,70].",
+      "clause": "block-partition",
+      "conclusion": "The resulting slices are exactly the maximal contiguous blocks specified by the manuscript and the Split expression in A400194.",
+      "definitions": "The first components of divisorsAntidiagonalList give the strictly increasing divisor list. List.splitBy keeps neighbors precisely when b is at most twice a.",
+      "dependencies": "The target uses Mathlib divisor enumeration and List.splitBy. The fixed declaration records divisor membership, increasing order and strict cut boundaries at lines 30 through 55.",
+      "hypotheses": "Positivity of n ensures that every positive divisor occurs once in the list. The inequality is a deterministic cut rule on successive entries.",
+      "nonvacuity": "Since one divides every positive n, the input list and its partition are nonempty. Each block is a nonempty contiguous slice.",
+      "quantifiers": "For every positive n the partition uses the complete divisor list, and its adjacency predicate applies to every successive pair in that list.",
+      "scope_and_credit": "Pol’s A400194 EXAMPLE and Paolo Xausa’s MATHEMATICA expression fix the blocks. Rungta’s FORMULA proof uses that same partition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For odd n the exponent is zero and the multiplier is one. A power of two with exponent e has multiplier e plus one, including n equal to one.",
+      "clause": "ruler-factor",
+      "conclusion": "The expression n.factorization 2 + 1 is the ruler multiplier on the right side and applies to the maximum odd count.",
+      "definitions": "The natural-number factorization at prime two is the exponent of two in n. Adding one gives A001511(n) as defined in the source.",
+      "dependencies": "Mathlib Nat.factorization returns the multiplicity of prime two. Rungta’s first sentence in the proof identifies that exponent plus one with A001511(n).",
+      "hypotheses": "For positive n the decomposition as two to a natural exponent times an odd part exists. The theorem places no further condition on this exponent.",
+      "nonvacuity": "An exponent in the natural numbers gives a multiplier of at least one for every admissible n.",
+      "quantifiers": "The multiplier is evaluated for each positive n in the universal target and is independent of the particular block used in either statistic.",
+      "scope_and_credit": "Pol states the ruler-function product in COMMENTS. Rungta identifies its multiplier in the FORMULA proof and Trureturing uses the same factor in result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to 70 the longest block has size four, the maximum odd count is two and the multiplier is two. At n equal to one the whole equation reads one equals one.",
+      "clause": "maximum-identity",
+      "conclusion": "The largest block length equals the exponent of two plus one multiplied by the largest odd count among blocks, in the equation direction stated in FORMULA.",
+      "definitions": "The left map takes List.length. The right map counts entries passing the Odd filter. Both use a400194Blocks n, and finite sup returns the maximum of the mapped natural values.",
+      "dependencies": "The maps and finite natural-number suprema come from Mathlib. Deduplicating repeated statistic values preserves the maximum. Fixed result lines 199 through 200 expose the identical target expressions.",
+      "hypotheses": "The only hypothesis in the target is positivity of n. Both maps use the same complete partition prescribed by the source.",
+      "nonvacuity": "The block containing one contributes both a positive length and a positive odd count. Each finite image is nonempty, so each supremum is attained.",
+      "quantifiers": "The outer universal quantifier ranges over all positive n. Each of the two maxima ranges independently over the entire block family for that n.",
+      "scope_and_credit": "Pol proposed the maximum identity. Rungta proved the stronger row identity before taking maxima. The fixed Trureturing theorem exports the universal maximum identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4a5e206f50bcebed728074871fbe0ec59598d30313ec3f776f629884c38cd979",
+  "repository": "lean4human/L4H-20261210-162012-F689-PolA400194TwoDenseDivisorBlockMaximum",
+  "reviewer_operation": "site-review-QC9qEu1kwuNbv-7JSYKnG6zMQIIdUI6rdA0rkdKoQGc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen Original statement and Definitions and assumptions account for the full equation, positive index, complete divisor list, strict gap rule, singleton blocks, ruler factor and both maxima. These details agree with A400194 OFFSET, COMMENTS, FORMULA, EXAMPLE and MATHEMATICA. The target preserves every required condition and the direction of the equality.",
+  "source_digest": "d66fb735e72819328496f78baa2a22ff486a5929599f269f9c8055ac793d8a21",
+  "target_id": "proposition"
+}
