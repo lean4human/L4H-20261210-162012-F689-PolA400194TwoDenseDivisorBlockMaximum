@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-162012-F689-PolA400194TwoDenseDivisorBlockMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every positive integer $n$, the maximum length of a block in $\\mathcal{B}(n)$ is the product of $\\nu_2(n)+1$ and the maximum number of odd divisors in a block in that same family:\n$$\\max_{B\\in\\mathcal{B}(n)} |B| = (\\nu_2(n)+1)\\max_{B\\in\\mathcal{B}(n)} |\\{d\\in B: d\\text{ is odd}\\}|.$$",
+          "title": "Maximum length of a 2-dense divisor block (OEIS A400194)",
+          "value": "The identity relates the largest size of a maximal 2-dense divisor block to its odd-divisor statistic and the power of two dividing the integer."
+        },
+        "zh": {
+          "statement": "证明对每个正整数 $n$，$\\mathcal{B}(n)$ 中因子块的最大长度等于 $\\nu_2(n)+1$ 与同一因子块集合中单块所含奇因子数的最大值的乘积。\n$$\\max_{B\\in\\mathcal{B}(n)} |B| = (\\nu_2(n)+1)\\max_{B\\in\\mathcal{B}(n)} |\\{d\\in B: d\\text{ 为奇数}\\}|.$$",
+          "title": "2-稠密因子块的最大长度（OEIS A400194）",
+          "value": "该恒等式将极大 2-稠密因子块的最大长度与单块奇因子数的最大值及整数的二进赋值联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Omar E. Pol",
+          "Hriday Rungta"
+        ],
+        "locator": "A400194, COMMENTS (conjecture), FORMULA (identity and proof dated October 12, 2026), EXAMPLE (n = 70), and MATHEMATICA (block partition).",
+        "path": "README.md",
+        "prior_credit": "Omar E. Pol posed the equality in A400194. Hriday Rungta supplied a complete written proof in the FORMULA entry on October 12, 2026, by showing that each block has length $(\\nu_2(n)+1)$ times its odd count. The fixed Trureturing theorem proves the maximum identity in Lean for every positive natural number.",
+        "revision": "a3b52a342106889781f9eb0ce9413bdccc37c928",
+        "sha256": "d66fb735e72819328496f78baa2a22ff486a5929599f269f9c8055ac793d8a21"
+      },
+      "state": "preparing",
+      "target_digest": "f6660c4fe3e22be1fcdae9fd09380afa185f329a8afe41772507878bc6f9adf0"
+    }
+  }
 }
